@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Gluten 1.8.0 Released | Apache Gluten</title>
+<meta name="description" content="Gluten is a middle layer responsible for offloading JVM-based SQL engines' execution to native engines.">
+<meta property="og:title" content="Apache Gluten 1.8.0 Released | Apache Gluten">
+<meta property="og:description" content="Gluten is a middle layer responsible for offloading JVM-based SQL engines' execution to native engines.">
+<meta property="og:type" content="website">
+<script>
+  /* Apply the saved (or OS-preferred) color scheme before first paint to avoid a flash. */
+  (function () {
+    var theme = 'dark';
+    try {
+      theme = localStorage.getItem('gluten-theme') ||
+        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="icon" href="/assets/images/gluten-logo.svg" type="image/svg+xml">
+<link type="application/atom+xml" rel="alternate" href="https://gluten.apache.org/feed.xml" title="Apache Gluten" />
+
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="navbar-brand">
+      <img src="/assets/images/gluten-logo.svg" alt="Gluten">
+      Apache Gluten
+    </a>
+
+    <ul class="navbar-links" id="navLinks">
+      
+        <li><a href="https://apache.github.io/gluten/">Documentation</a></li>
+      
+        <li><a href="/downloads/">Downloads</a></li>
+      
+        <li><a href="/blog/">Blog</a></li>
+      
+        <li><a href="/community/">Community</a></li>
+      
+        <li><a href="/poweredby/">Powered By</a></li>
+      
+      <li>
+        <div class="asf-dropdown">
+          <button class="asf-dropdown-btn">ASF ▾</button>
+          <div class="asf-dropdown-content">
+            <a href="https://www.apache.org/">Foundation</a>
+            <a href="https://www.apache.org/events/current-event.html">Events</a>
+            <a href="https://www.apache.org/licenses/">License</a>
+            <a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a>
+            <a href="https://www.apache.org/security/">Security</a>
+            <a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a>
+            <a href="https://www.apache.org/foundation/thanks.html">Thanks</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <a href="https://github.com/apache/gluten" class="navbar-github" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </li>
+      <li>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark color scheme" title="Switch color scheme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</nav>
+
+
+  <main>
+    <div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>Apache Gluten 1.8.0 Released</h1>
+      <p class="post-meta">December 9, 2026 · Apache Gluten Community</p>
+    </div>
+    <div class="page-content">
+      <p>On Dec. 8th 2026, the Apache Gluten community is pleased to announce the release of Apache Gluten 1.8.0. This release includes about 440 merged PRs (not counting automated Velox and dependency updates) from 70 contributors, 15 of whom are first-time contributors. Thank you to everyone who made it happen!</p>
+
+<h2 id="whats-new-in-gluten-180">What’s new in Gluten 1.8.0</h2>
+
+<h3 id="spark-version-support">Spark version support</h3>
+
+<ul>
+  <li><strong>Spark 4.2 support (new):</strong> shim layer, build profile and release packages for Spark 4.2.0, with Delta enabled on Spark 4.2 using a single Delta 4.4.1 line for all Spark 4.x versions.</li>
+  <li><strong>Spark 3.3 support removed.</strong> Release packages now cover Spark 3.4, 3.5, 4.0, 4.1 and 4.2.</li>
+  <li>Many more Spark 4.0/4.1 unit tests re-enabled and fixed.</li>
+</ul>
+
+<h3 id="lakehouse-formats">Lakehouse formats</h3>
+
+<ul>
+  <li><strong>Delta Lake:</strong> Change Data Feed (CDF) scan offload; faster deletion-vector handling, with DV reads moved to executors and bulk row filtering; file limits enforced in native partitioned writes.</li>
+  <li><strong>Iceberg:</strong> V3 initial-default value reads, delete file bounds propagation, global sorted write, staged scans for data-file rewrites, more Parquet write options (compression level, page version, row group size, page row limit), automatically registered session extensions, and read/write offload switches.</li>
+  <li><strong>Lance:</strong> new Velox offload for Lance scans through the Arrow C stream.</li>
+</ul>
+
+<h3 id="new-data-sources-and-operator-offload">New data sources and operator offload</h3>
+
+<ul>
+  <li><strong>Native Kafka connector</strong> for the Velox backend.</li>
+  <li>New offloads for <code class="language-plaintext highlighter-rouge">LocalTableScanExec</code>, <code class="language-plaintext highlighter-rouge">EmptyRelationExec</code> and <code class="language-plaintext highlighter-rouge">RDDScanExec</code>; full outer <code class="language-plaintext highlighter-rouge">BroadcastNestedLoopJoin</code>; <code class="language-plaintext highlighter-rouge">HiveGenericUDTF</code>.</li>
+</ul>
+
+<h3 id="performance">Performance</h3>
+
+<ul>
+  <li><strong>Broadcast hash join:</strong> the hash table is now built once on the driver side, as Spark does, and cached through Velox’s HashTableCache, with a parallel build on a dedicated thread pool.</li>
+  <li><strong>Eager aggregation:</strong> aggregations pushed through joins, with partial-merge mode.</li>
+  <li>In-probe bloom filter for left, existence and anti joins, and bloom filter <code class="language-plaintext highlighter-rouge">might_contain</code> translated into scan subfield filters.</li>
+  <li>Parquet scan reads only the map keys a query uses, the file handle cache is on by default with TTL eviction, lazy per-column deserialization for the columnar table cache, and async multipart upload for S3 writes.</li>
+</ul>
+
+<h3 id="ansi-mode-and-timestamp_ntz">ANSI mode and TIMESTAMP_NTZ</h3>
+
+<ul>
+  <li>ANSI progress: store-assignment cast modes kept (<code class="language-plaintext highlighter-rouge">STORE_ASSIGNMENT_POLICY=ANSI</code>), and decimal add/subtract/multiply now throw on overflow.</li>
+  <li>Broader <code class="language-plaintext highlighter-rouge">TIMESTAMP_NTZ</code> support: casts to and from TIMESTAMP, DATE and VARCHAR, plus <code class="language-plaintext highlighter-rouge">make_timestamp_ntz</code>, <code class="language-plaintext highlighter-rouge">convert_timezone</code>, <code class="language-plaintext highlighter-rouge">timestampadd</code>, <code class="language-plaintext highlighter-rouge">minute</code> and <code class="language-plaintext highlighter-rouge">second</code>.</li>
+  <li>New functions: <code class="language-plaintext highlighter-rouge">regexp_instr</code>, <code class="language-plaintext highlighter-rouge">format_number</code>, <code class="language-plaintext highlighter-rouge">dayname</code>, <code class="language-plaintext highlighter-rouge">monthname</code>, <code class="language-plaintext highlighter-rouge">randn</code>, <code class="language-plaintext highlighter-rouge">map_from_arrays</code>, <code class="language-plaintext highlighter-rouge">monotonically_increasing_id</code>.</li>
+</ul>
+
+<h3 id="gpu-velox-cudf">GPU (Velox cuDF)</h3>
+
+<ul>
+  <li>CPU/GPU hybrid task scheduling and stage execution mode, async native shuffle read on GPU, <code class="language-plaintext highlighter-rouge">cudf.allowCpuFallback</code>, and CUDA device detection.</li>
+</ul>
+
+<h3 id="flink-experimental">Flink (experimental)</h3>
+
+<ul>
+  <li>New Apache Pulsar source, Parquet/ORC filesystem sinks with partition commit, Hive sink compression, native checkpoint snapshot and restore, watermark push-down and WatermarkStatus propagation, and RowKind support.</li>
+</ul>
+
+<h3 id="new-backend-and-core-changes">New backend and core changes</h3>
+
+<ul>
+  <li><strong>Bolt backend</strong> added.</li>
+  <li>Substrait upgraded to 0.98.</li>
+  <li>Packaging: Arrow removed from the Spark 4.x bundle, and Arrow/flatbuffers no longer relocated.</li>
+  <li>Build: native libraries are now built on AlmaLinux 8 instead of CentOS 7, Velox’s Arrow is managed through vcpkg, and optional LTO builds are available.</li>
+</ul>
+
+<h2 id="learn-more">Learn more</h2>
+
+<p>For the full list of changes, PR links and contributors, please check the release notes.</p>
+
+<ul>
+  <li><a href="https://gluten.apache.org/downloads/">Downloads</a></li>
+  <li><a href="https://github.com/apache/gluten/releases/tag/v1.8.0">Release Notes</a></li>
+  <li><a href="https://apache.github.io/gluten/">Documentation</a></li>
+  <li><a href="https://gluten.apache.org/contributing/">How to Contribute to Gluten</a></li>
+  <li><a href="https://gluten.apache.org/community/">Contact Us</a></li>
+</ul>
+
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="navbar-brand">
+          <img src="/assets/images/gluten-logo.svg" alt="Gluten">
+          Apache Gluten
+        </a>
+        <p>A middle layer responsible for offloading JVM-based SQL engines' execution to native engines.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://apache.github.io/gluten/" target="_blank" rel="noopener">Documentation</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+          <li><a href="/contributing/">Contributing</a></li>
+          <li><a href="/references/">References</a></li>
+          <li><a href="/archives/">Doc Archives</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com/apache/gluten" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:dev@gluten.apache.org">Mailing List</a></li>
+          <li><a href="https://github.com/apache/gluten/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a href="/community/">Community</a></li>
+          <li><a href="/poweredby/">Powered By</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Apache</h4>
+        <ul>
+          <li><a href="https://www.apache.org/" target="_blank" rel="noopener">Foundation</a></li>
+          <li><a href="https://www.apache.org/licenses/" target="_blank" rel="noopener">License</a></li>
+          <li><a href="https://www.apache.org/security/" target="_blank" rel="noopener">Security</a></li>
+          <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" target="_blank" rel="noopener">Privacy</a></li>
+          <li><a href="https://www.apache.org/foundation/sponsorship.html" target="_blank" rel="noopener">Sponsorship</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 The Apache Software Foundation, Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+      <p>Apache Gluten, Gluten, Apache, the Apache feather logo, and the Apache Gluten project logo are either registered trademarks or trademarks of The Apache Software Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var links = document.getElementById('navLinks');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () {
+          links.classList.toggle('active');
+        });
+      }
+
+      var themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('gluten-theme', next); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

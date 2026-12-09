@@ -1,4 +1,79 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="https://gluten.apache.org/feed.xml" rel="self" type="application/atom+xml" /><link href="https://gluten.apache.org/" rel="alternate" type="text/html" /><updated>2026-12-08T13:59:49+00:00</updated><id>https://gluten.apache.org/feed.xml</id><title type="html">Apache Gluten</title><subtitle>Gluten is a middle layer responsible for offloading JVM-based SQL engines&apos; execution to native engines.</subtitle><entry><title type="html">Community Over Code Glasgow 2026</title><link href="https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026.html" rel="alternate" type="text/html" title="Community Over Code Glasgow 2026" /><published>2026-10-09T00:00:00+00:00</published><updated>2026-10-09T00:00:00+00:00</updated><id>https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026</id><content type="html" xml:base="https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026.html">&lt;h1 id=&quot;community-over-code-glasgow-2026&quot;&gt;Community Over Code Glasgow 2026&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="https://gluten.apache.org/feed.xml" rel="self" type="application/atom+xml" /><link href="https://gluten.apache.org/" rel="alternate" type="text/html" /><updated>2026-12-09T19:59:03+00:00</updated><id>https://gluten.apache.org/feed.xml</id><title type="html">Apache Gluten</title><subtitle>Gluten is a middle layer responsible for offloading JVM-based SQL engines&apos; execution to native engines.</subtitle><entry><title type="html">Apache Gluten 1.8.0 Released</title><link href="https://gluten.apache.org/2026/12/09/Gluten-1.8.0-release.html" rel="alternate" type="text/html" title="Apache Gluten 1.8.0 Released" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://gluten.apache.org/2026/12/09/Gluten-1.8.0-release</id><content type="html" xml:base="https://gluten.apache.org/2026/12/09/Gluten-1.8.0-release.html">&lt;p&gt;On Dec. 8th 2026, the Apache Gluten community is pleased to announce the release of Apache Gluten 1.8.0. This release includes about 440 merged PRs (not counting automated Velox and dependency updates) from 70 contributors, 15 of whom are first-time contributors. Thank you to everyone who made it happen!&lt;/p&gt;
+
+&lt;h2 id=&quot;whats-new-in-gluten-180&quot;&gt;What’s new in Gluten 1.8.0&lt;/h2&gt;
+
+&lt;h3 id=&quot;spark-version-support&quot;&gt;Spark version support&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Spark 4.2 support (new):&lt;/strong&gt; shim layer, build profile and release packages for Spark 4.2.0, with Delta enabled on Spark 4.2 using a single Delta 4.4.1 line for all Spark 4.x versions.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Spark 3.3 support removed.&lt;/strong&gt; Release packages now cover Spark 3.4, 3.5, 4.0, 4.1 and 4.2.&lt;/li&gt;
+  &lt;li&gt;Many more Spark 4.0/4.1 unit tests re-enabled and fixed.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;lakehouse-formats&quot;&gt;Lakehouse formats&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Delta Lake:&lt;/strong&gt; Change Data Feed (CDF) scan offload; faster deletion-vector handling, with DV reads moved to executors and bulk row filtering; file limits enforced in native partitioned writes.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Iceberg:&lt;/strong&gt; V3 initial-default value reads, delete file bounds propagation, global sorted write, staged scans for data-file rewrites, more Parquet write options (compression level, page version, row group size, page row limit), automatically registered session extensions, and read/write offload switches.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Lance:&lt;/strong&gt; new Velox offload for Lance scans through the Arrow C stream.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;new-data-sources-and-operator-offload&quot;&gt;New data sources and operator offload&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Native Kafka connector&lt;/strong&gt; for the Velox backend.&lt;/li&gt;
+  &lt;li&gt;New offloads for &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LocalTableScanExec&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;EmptyRelationExec&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;RDDScanExec&lt;/code&gt;; full outer &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;BroadcastNestedLoopJoin&lt;/code&gt;; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;HiveGenericUDTF&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;performance&quot;&gt;Performance&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Broadcast hash join:&lt;/strong&gt; the hash table is now built once on the driver side, as Spark does, and cached through Velox’s HashTableCache, with a parallel build on a dedicated thread pool.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Eager aggregation:&lt;/strong&gt; aggregations pushed through joins, with partial-merge mode.&lt;/li&gt;
+  &lt;li&gt;In-probe bloom filter for left, existence and anti joins, and bloom filter &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;might_contain&lt;/code&gt; translated into scan subfield filters.&lt;/li&gt;
+  &lt;li&gt;Parquet scan reads only the map keys a query uses, the file handle cache is on by default with TTL eviction, lazy per-column deserialization for the columnar table cache, and async multipart upload for S3 writes.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;ansi-mode-and-timestamp_ntz&quot;&gt;ANSI mode and TIMESTAMP_NTZ&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;ANSI progress: store-assignment cast modes kept (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;STORE_ASSIGNMENT_POLICY=ANSI&lt;/code&gt;), and decimal add/subtract/multiply now throw on overflow.&lt;/li&gt;
+  &lt;li&gt;Broader &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TIMESTAMP_NTZ&lt;/code&gt; support: casts to and from TIMESTAMP, DATE and VARCHAR, plus &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;make_timestamp_ntz&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;convert_timezone&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;timestampadd&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;minute&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;second&lt;/code&gt;.&lt;/li&gt;
+  &lt;li&gt;New functions: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;regexp_instr&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;format_number&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;dayname&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;monthname&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;randn&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;map_from_arrays&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;monotonically_increasing_id&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;gpu-velox-cudf&quot;&gt;GPU (Velox cuDF)&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;CPU/GPU hybrid task scheduling and stage execution mode, async native shuffle read on GPU, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cudf.allowCpuFallback&lt;/code&gt;, and CUDA device detection.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;flink-experimental&quot;&gt;Flink (experimental)&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;New Apache Pulsar source, Parquet/ORC filesystem sinks with partition commit, Hive sink compression, native checkpoint snapshot and restore, watermark push-down and WatermarkStatus propagation, and RowKind support.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;new-backend-and-core-changes&quot;&gt;New backend and core changes&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Bolt backend&lt;/strong&gt; added.&lt;/li&gt;
+  &lt;li&gt;Substrait upgraded to 0.98.&lt;/li&gt;
+  &lt;li&gt;Packaging: Arrow removed from the Spark 4.x bundle, and Arrow/flatbuffers no longer relocated.&lt;/li&gt;
+  &lt;li&gt;Build: native libraries are now built on AlmaLinux 8 instead of CentOS 7, Velox’s Arrow is managed through vcpkg, and optional LTO builds are available.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;learn-more&quot;&gt;Learn more&lt;/h2&gt;
+
+&lt;p&gt;For the full list of changes, PR links and contributors, please check the release notes.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://gluten.apache.org/downloads/&quot;&gt;Downloads&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://github.com/apache/gluten/releases/tag/v1.8.0&quot;&gt;Release Notes&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://apache.github.io/gluten/&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://gluten.apache.org/contributing/&quot;&gt;How to Contribute to Gluten&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://gluten.apache.org/community/&quot;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>Apache Gluten Community</name></author><summary type="html">On Dec. 8th 2026, the Apache Gluten community is pleased to announce the release of Apache Gluten 1.8.0. This release includes about 440 merged PRs (not counting automated Velox and dependency updates) from 70 contributors, 15 of whom are first-time contributors. Thank you to everyone who made it happen!</summary></entry><entry><title type="html">Community Over Code Glasgow 2026</title><link href="https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026.html" rel="alternate" type="text/html" title="Community Over Code Glasgow 2026" /><published>2026-10-09T00:00:00+00:00</published><updated>2026-10-09T00:00:00+00:00</updated><id>https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026</id><content type="html" xml:base="https://gluten.apache.org/2026/10/09/community-over-code-glasgow-2026.html">&lt;h1 id=&quot;community-over-code-glasgow-2026&quot;&gt;Community Over Code Glasgow 2026&lt;/h1&gt;
 
 &lt;p&gt;Community over Code Glasgow is less than a month away! &lt;strong&gt;Oct 11–14&lt;/strong&gt;, the Apache community gathers in Glasgow, Scotland.&lt;/p&gt;
 
